@@ -15,6 +15,24 @@
                       separating what the object does from how it does it
             */
             #endregion
+            #region Question02
+            //Q2  Abstract Classes vs. Interfaces
+            /*a)  What is the difference between an Abstract Class and an Interface?
+                      Abstract Class = Base Class containing shared data and behavior + it can impose behavior on derived classes
+                      Interface = Contract defines the capabilities or behavior that the class must provide.
+            */
+            /*b)  When would you choose an Interface instead of an Abstract Class?
+                      We choose an Interface when we want to define a common contract or capability 
+                      that different, potentially unrelated classes can implement, without requiring
+                      them to share a common base class or implementation
+            */
+            /*c)  Can a class inherit from multiple abstract classes? Can it implement multiple interfaces?
+                      Abstract Class: class can only inherit from one Abstract Class
+                                      because C# does not support multiple inheritance of a class.
+
+                      Interfaces    : The class can implement more than one interface at the same time.
+            */
+            #endregion
         }
     }
 }
