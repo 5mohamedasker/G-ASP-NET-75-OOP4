@@ -33,6 +33,65 @@
                       Interfaces    : The class can implement more than one interface at the same time.
             */
             #endregion
+
+            Driver driver = new Driver()
+            {
+                DriverId = 13848203,
+                FullName = "Mohamed Asker",
+                PhoneNumber = "01025091878"
+            };
+
+            DeliveryCenter center = new(20, "Cairo");
+            center.Driver = driver;
+
+            DeliveryAddress deliveryAddress1 = new("Naser", "Abas", 12);
+            StandardShipment standardShipment = new("SH001", "TV", 15, 60, deliveryAddress1);
+
+            DeliveryAddress deliveryAddress2 = new("Alex", "halawlaw", 15);
+            ExpressShipment expressShipment = new("SH002", "laptop", 4, 80, deliveryAddress2, 30);
+
+            DeliveryAddress deliveryAddress3 = new("Geza", "Haram", 9);
+            InternationalShipment internationalShipment = new("SH003", "Screen", 9, 110, deliveryAddress3, "Germany", 100);
+
+
+            center.AddShipment(standardShipment);
+            center.AddShipment(expressShipment);
+            center.AddShipment(internationalShipment);
+
+            Console.WriteLine("\n\n=========================================");
+            Console.WriteLine($"Delivery Center : {center.CenterName}");
+            Console.WriteLine("=========================================");
+
+            center.PrintAllShipments();
+
+            Console.WriteLine("\n\n=========================================");
+            Console.WriteLine("Tracking Statuses from Center.");
+            Console.WriteLine("=========================================");
+            center.PrintTrackingStatuses();
+            Console.WriteLine("\n\n=========================================");
+            Console.WriteLine("Calculate Insurance from Center.");
+            Console.WriteLine("=========================================");
+            center.CalculateInsurance();
+
+
+
+            ITrackable[] trackables = { standardShipment , expressShipment , internationalShipment };
+
+            Console.WriteLine("\n\n=========================================");
+            Console.WriteLine("Tracking Statuses from ITrackable.");
+            Console.WriteLine("=========================================");
+            foreach (ITrackable trackable in trackables)
+                Console.WriteLine(trackable.GetTrackingStatus());
+
+
+            IInsurable[] insurables = { standardShipment, expressShipment, internationalShipment };
+
+            Console.WriteLine("\n\n=========================================");
+            Console.WriteLine("Calculate Insurance from IInsurable.");
+            Console.WriteLine("=========================================");
+            foreach (IInsurable insurable in insurables)
+                Console.WriteLine(insurable.CalculateInsurance());
+            
         }
     }
 }
